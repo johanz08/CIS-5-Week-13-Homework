@@ -1,52 +1,19 @@
-# Practice 13 · Word tools and a final model
+# Practice 13 · Word Tools and a Final Model
 
-**Week 13 · Strings and structs**  
-**Theme:** Text is data, then the struct your final needs  
-**Due:** Monday night. This assignment is not due Sunday.
+**Johan Zuniga**  
+**CIS 5 · Week 13**
 
+## Demo Video
 
-## Demo video (required)
+[Watch my Practice 13 demo](https://youtu.be/FABzRgY0lP4)
 
-Paste a link to a short video of you running this assignment (tool + code + run).
-Work without a working video link is incomplete.
+## Part 1 · Word Tools
 
-The video is half the grade. Run both programs, then explain why each helper takes `const &` and what your struct's fields hold.
+`main.cpp` reads a first and last name, prints a greeting, counts the characters in the full name, and prints the initials. The `initials` function checks each name's size before reading its first letter.
 
-**Your demo:** https://youtu.be/FABzRgY0lP4
+### My Sample Run
 
-## What to build
-
-Two small programs.
-
-**Part 1 · Word tools** (`main.cpp`). Two string helpers. Both take `const std::string&`.
-
-| Function | Job |
-|----------|-----|
-| `std::string banner(const std::string& name)` | Return `"Hello, " + name + "!"` |
-| `std::string initials(const std::string& first, const std::string& last)` | Return the first letter of each word. Check `size()` before reading index 0 |
-
-**Part 2 · Final model** (`model.cpp`). Pick a track for the final project. Write the struct it needs and a print helper.
-
-| Track | Example struct |
-|-------|----------------|
-| Student Records | `Student { name, id, gpa }` |
-| Text Adventure / Quiz | `Question { prompt, answer, points }` |
-| Personal Budget | `Expense { category, amount }` |
-| Mini Bank | `Account { name, balance }` |
-
-## Requirements
-
-- Use the two Part 1 signatures above exactly
-- `initials` uses `size()` in a real check, so an empty word does not crash
-- Part 2: one `struct` with at least two fields, a print helper that takes `const T&`, and two records made with braces
-- README: the Part 1 sample run, then your proposal: the track, the struct and its fields, and three features you will build in week 14
-- No `char[]` needed
-
-## Sample session
-
-Part 1:
-
-```
+```text
 First: Sam
 Last: Lee
 Hello, Sam Lee!
@@ -54,68 +21,31 @@ Length: 7
 Initials: SL
 ```
 
-Part 2 (Mini Bank example):
+## Part 2 · Week 14 Proposal
 
-```
-Ada 50.25
-Ben 120.5
-```
+**Track:** Student Records
 
-Proposal (Mini Bank example):
+**Struct:** `Student { name, id, gpa }`
 
-```
-Track: Mini Bank
-Struct: Account { name, balance }
-Features: list accounts, deposit, withdraw with a balance check
-```
+| Field | Type | What it stores |
+| --- | --- | --- |
+| `name` | `std::string` | The student's name |
+| `id` | `int` | The student's ID number |
+| `gpa` | `double` | The student's GPA |
 
-## Starter
+In `model.cpp`, I create two `Student` records using braces. The `printStudent` helper takes a `const Student&` and prints each record without copying or changing it.
 
-`main.cpp` has the two Part 1 signatures and a `main` that reads the names. `model.cpp` has a sample `Account` struct to rename for your track. Put your name in both file-top comments.
+### Features I Plan to Build
 
-## Environment
+1. List all student records.
+2. Search for a student by ID.
+3. Show which students qualify for honors.
 
-VS 2022 · **GitHub Codespaces** · Replit · library machines
+## How to Run
 
-## Deliverables
-
-1. Course-visible GitHub repo
-2. README with the Part 1 run and the proposal
-3. Short demo video of both programs running
-4. Canvas links
-
-## Scope fence
-
-No classes or inheritance. No GUI. Part 2 is a sketch, not the final. The final build is week 14. Demo day is week 16.
-
-## Integrity
-
-- AI = tutor, not ghostwriter
-- Fake ownership → zero
-- Due: Monday night (not Sunday)
-- Discussions (every week): first post Friday, replies Sunday
-- Late: course policy (−10%/day unless stated otherwise)
-
-## Rubric (100)
-
-| Criterion | Pts |
-|-----------|----:|
-| Code submitted that does the work | 50 |
-| Video explanation | 50 |
-
-
-## Getting started
-
-1. Fork this repo on GitHub.
-2. Clone your fork.
-3. Compile and run:
+Run these commands separately in the terminal.
 
 ```bash
 g++ -std=c++17 -o words main.cpp && ./words
 g++ -std=c++17 -o model model.cpp && ./model
 ```
-
-On Windows (Visual Studio), open the `.cpp` file and use **Local Windows Debugger**.
-4. Record a short demo that shows your tool, your code, and a real run.
-5. Paste the video link in the **Demo video** section above.
-6. Submit your fork URL on Canvas.
