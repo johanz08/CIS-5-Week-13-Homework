@@ -6,7 +6,7 @@
 
 ## Demo Video
 
-[Watch my Practice 13 demo] https://youtu.be/_7MMPVu-XpI
+[Watch my Practice 13 demo](https://youtu.be/_7MMPVu-XpI)
 
 ## Part 1 · Word Tools
 
