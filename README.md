@@ -1,3 +1,4 @@
+
 # Practice 13 · Word Tools and a Final Model
 
 **Johan Zuniga**  
@@ -5,11 +6,13 @@
 
 ## Demo Video
 
-[Watch my Practice 13 demo](https://youtu.be/FABzRgY0lP4)
+[Watch my Practice 13 demo] https://youtu.be/_7MMPVu-XpI
 
 ## Part 1 · Word Tools
 
-`main.cpp` reads a first and last name, prints a greeting, counts the characters in the full name, and prints the initials. The `initials` function checks each name's size before reading its first letter.
+`main.cpp` reads a first and last name, prints a greeting, counts the characters in the full name, and prints the initials.
+
+The `banner` and `initials` functions use `const std::string&` to avoid copying or changing the original strings. The `initials` function uses `size()` to check that each name is not empty before reading its first letter.
 
 ### My Sample Run
 
@@ -29,11 +32,18 @@ Initials: SL
 
 | Field | Type | What it stores |
 | --- | --- | --- |
-| `name` | `std::string` | The student's name |
-| `id` | `int` | The student's ID number |
-| `gpa` | `double` | The student's GPA |
+| name | std::string | Student's name |
+| id | int | Student's ID number |
+| gpa | double | Student's GPA |
 
-In `model.cpp`, I create two `Student` records using braces. The `printStudent` helper takes a `const Student&` and prints each record without copying or changing it.
+In `model.cpp`, I create two Student records using braces. The `printStudent` function uses `const Student&` to print each record without copying or changing it. Each student's information is printed on one line.
+
+### My Sample Run
+
+```text
+Sam Lee 1001 3.8
+Alex Garcia 1002 3.4
+```
 
 ### Features I Plan to Build
 
@@ -43,9 +53,14 @@ In `model.cpp`, I create two `Student` records using braces. The `printStudent` 
 
 ## How to Run
 
-Run these commands separately in the terminal.
+### Part 1
 
 ```bash
 g++ -std=c++17 -o words main.cpp && ./words
+```
+
+### Part 2
+
+```bash
 g++ -std=c++17 -o model model.cpp && ./model
 ```
